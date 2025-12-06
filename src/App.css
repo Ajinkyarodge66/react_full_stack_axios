@@ -1,131 +1,179 @@
-body {
-  background-color: #17202a;
+/* ===================== Root Variables ===================== */
+:root {
+  --bg-dark: #1a1f29;
+  --bg-card: rgba(40, 48, 63, 0.85);
+  --primary: #ff6ec7;
+  --primary-hover: #ff3a9e;
+  --text-light: #f0f0f0;
+  --shadow-soft: 0 8px 30px rgba(0,0,0,0.25);
+  --radius: 1rem;
+  --transition: all 0.4s ease;
+}
+
+/* ===================== Base Styles ===================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
   font-size: 62.5%;
-  font-family: "urbanist";
+  font-family: 'Urbanist', sans-serif;
+  scroll-behavior: smooth;
 }
 
-p,
-a,
-li,
-input {
+body {
+  background: linear-gradient(135deg, #1a1f29, #10141c, #1a1f29);
+  background-size: 400% 400%;
+  animation: bgAnimate 20s ease infinite;
+  color: var(--text-light);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+@keyframes bgAnimate {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+/* ===================== Typography ===================== */
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: 0.1rem;
+}
+
+p, a, li {
   font-size: 1.6rem;
-  letter-spacing: 0.12rem;
-  line-height: 1.5;
-  color: #fff;
+  color: var(--text-light);
 }
 
+/* ===================== Buttons ===================== */
 button {
-  padding: 0.8rem 3.2rem;
-  border-radius: 0.3rem;
+  padding: 1rem 2.5rem;
+  border-radius: var(--radius);
+  border: none;
   cursor: pointer;
-  border: 0;
-  background-color: hsl(160, 80%, 48%);
-  box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
-  letter-spacing: 1.5px;
+  background: linear-gradient(45deg, var(--primary), var(--primary-hover));
+  color: #fff;
+  font-weight: 600;
   text-transform: uppercase;
-  font-size: 15px;
-  transition: all 0.5s ease;
-  margin-left: 1.2rem;
-  -webkit-border-radius: 0.3rem;
-  -moz-border-radius: 0.3rem;
-  -ms-border-radius: 0.3rem;
-  -o-border-radius: 0.3rem;
+  letter-spacing: 1.2px;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
 }
 
 button:hover {
-  background-color: hsl(160, 80%, 48%);
-  color: hsl(0, 0%, 100%);
-  box-shadow: rgb(9, 172, 115) 0px 7px 19px 0px;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(255, 110, 199, 0.4);
+  background: linear-gradient(45deg, var(--primary-hover), var(--primary));
 }
 
-/* ================================================ */
-
-.main-section {
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
+/* ===================== Form Section ===================== */
 .section-form {
-  padding: 1.6rem;
-  background-color: #212f3d;
-  border-radius: 0.6rem;
-  -webkit-border-radius: 0.6rem;
-  -moz-border-radius: 0.6rem;
-  -ms-border-radius: 0.6rem;
-  -o-border-radius: 0.6rem;
-  margin: 3.2rem auto;
-
-  form {
-    display: flex;
-    gap: 1.2rem;
-  }
-
-  & input {
-    width: 24rem;
-    color: #212f3d;
-    border: 0.1rem solid grey;
-    outline: none;
-    border-radius: 0.3rem;
-    -webkit-border-radius: 0.3rem;
-    -moz-border-radius: 0.3rem;
-    -ms-border-radius: 0.3rem;
-    -o-border-radius: 0.3rem;
-    padding: 0.8rem 1.2rem;
-  }
+  width: 90%;
+  max-width: 60rem;
+  padding: 2.5rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: var(--shadow-soft);
+  margin: 3rem auto;
 }
 
+.section-form form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.section-form input {
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.05);
+  color: var(--text-light);
+  flex: 1 1 20rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.section-form input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.section-form input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 12px rgba(255,110,199,0.4);
+  background: rgba(255,255,255,0.08);
+}
+
+/* ===================== Posts Section ===================== */
 .section-post {
   width: 90%;
-
-  & ol {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3.2rem;
-
-    & li {
-      background-color: #212f3c;
-      padding: 1.6rem;
-      border-radius: 0.3rem;
-      -webkit-border-radius: 0.3rem;
-      -moz-border-radius: 0.3rem;
-      -ms-border-radius: 0.3rem;
-      -o-border-radius: 0.3rem;
-      list-style-position: inside;
-      border-left: 0.2rem solid #fff;
-    }
-
-    & .btn-delete {
-      background-color: #e74c3c;
-
-      &:hover {
-        color: hsl(0, 0%, 100%);
-        box-shadow: rgb(167, 54, 13) 0px 7px 19px 0px;
-      }
-    }
-  }
+  max-width: 130rem;
+  margin: 2rem auto;
 }
 
+.section-post ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+  gap: 2.5rem;
+}
+
+.section-post li {
+  background: linear-gradient(120deg, rgba(40,48,63,0.9), rgba(40,48,63,0.95));
+  padding: 2rem;
+  border-radius: var(--radius);
+  border-left: 0.4rem solid var(--primary);
+  box-shadow: var(--shadow-soft);
+  list-style-position: inside;
+  transition: var(--transition);
+}
+
+.section-post li:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(255,110,199,0.3);
+  border-left-color: var(--primary-hover);
+}
+
+/* ===================== Delete Button ===================== */
+.btn-delete {
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius);
+  border: none;
+  background: #e74c3c;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
+}
+
+.btn-delete:hover {
+  background: #ff5e4e;
+  box-shadow: 0 12px 25px rgba(255,94,78,0.4);
+}
+
+/* ===================== Responsive ===================== */
 @media screen and (max-width: 980px) {
   .section-form form {
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .section-post ol {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media screen and (max-width: 720px) {
+  html {
+    font-size: 55%;
+  }
+
   .section-post ol {
-    grid-template-columns: repeat(1, 1fr);
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    width: 100%;
   }
 }
